@@ -2,24 +2,138 @@
 
 
 // din kode her
+      const navn = "Keld";
+      const yearsOfService = 3;
+      const besked = `<h2>Hej ${navn}</h2>du har nu arbejdet i virksomheden ${yearsOfService} år `;
+
+      console.log(besked);
+      
+      let multiLineHTML = `<div id="cardContainer">
+      <p>${besked}</p>
+      
+      </div>` 
 
 
-/* Opgave 1*/
+      let mainContainer = document.getElementById('message')
+      mainContainer.innerHTML = multiLineHTML
+/* Opgave 2*/
 
 
 // din kode her
 
+    const produkt = [
+            { "navn": "T-shirt",
+            "beskrivelse": "En t-shirt lavet af bomuld",
+            "pris": 99 },
+            { "navn": "Jeans",
+            "beskrivelse": "Blå denim jeans med straight fit",
+            "pris": 299
+            },
+            { "navn": "Hættetrøje",
+            "beskrivelse": "En grå hættetrøje med lynlås",
+            "pris": 199 }
+            ]
+
+
+            let produktCard = `<div id="produktEks">`
+
+            // Loop igennem alle produkter (old school)
+            for (let i = 0; i < produkt.length; i++) {
+                produktCard += `
+                    <article class="produktArt">
+                        <h2>${produkt[i].navn}</h2>
+                        <p>${produkt[i].beskrivelse}</p>
+                        <p>Pris: ${produkt[i].pris} kr.</p>
+                    </article>
+                `
+            }
+
+            // let templateString = ``
+            //  produkt.foreach((item) => {
+            //   templateString +=
+            //  <article class="produktArt">
+            //      <h2>${produkt[i].navn}</h2>
+            //      <p>${produkt[i].beskrivelse}</p>
+            //      <p>Pris: ${produkt[i].pris} kr.</p>
+            //   </article>
+            // })
+
+            produktCard += `</div>`
+
+            let produktContainer = document.getElementById('produktListe')
+            produktContainer.innerHTML = produktCard
+
+    // min første metode hardcoded = dissed af AI
+    // let produktCard = `<div id="produktEks">
+    //             <article class="produktArt">
+    //             <h2>${produkt[0].navn}</h2>
+    //             <p>${produkt[0].beskrivelse}</p>
+    //             <p>Pris: ${produkt[0].pris} kr.</p>
+    //             <h2>${produkt[1].navn}</h2>
+    //             <p>${produkt[1].beskrivelse}</p>
+    //             <p>Pris: ${produkt[1].pris} kr.</p>
+    //             <h2>${produkt[2].navn}</h2>
+    //             <p>${produkt[2].beskrivelse}</p>
+    //             <p>Pris: ${produkt[2].pris} kr.</p>
+    //             </article>
+          
+    //       </div>` 
+    //       let produktContainer = document.getElementById('produktListe')
+    //       produktContainer.innerHTML = produktCard
+
+
+          
 
 
 /* Opgave 3 - skriv videre på koden her: */
 
 // array med person data
-const myPersons = [];
+// const myPersons = [];
 
 
 // find form elementer
-const myForm = document.getElementById('formular');
-const submitButton = document.getElementById('indsend-knap');
-const personList = document.getElementById('person-liste');
+// const myForm = document.getElementById('formular');
+// const submitButton = document.getElementById('indsend-knap');
+// const personList = document.getElementById('person-liste');
 
 
+// array med person data
+        const myPersons = [];
+
+        // find form elementer
+        const myForm = document.getElementById('formular');
+        const submitButton = document.getElementById('indsend-knap');
+        const personList = document.getElementById('person-liste');
+
+        // submit button event listner med arrow function
+        submitButton.addEventListener('click', (event) => {
+        event.preventDefault();
+        const myFormFelter = myForm.querySelectorAll('input');
+
+        /* push resultatet fra formen ind på myPersons.
+        vi ved der er 2 elementer derfor direkte adressering ved hjælp af []
+        */
+        myPersons.push({
+        navn: myFormFelter[0].value,
+        alder: myFormFelter[1].value,
+        });
+        
+        // Sorter listen efter alder og vis den på siden
+        const sorteretMyPersons = sorterEfterAlder(myPersons);
+        showList(sorteretMyPersons);
+        });
+
+        // view code
+        function showList(sorteretMyPersons) {
+        let html = '';
+        sorteretMyPersons.map((person) => {
+        // html template.
+        html += `<li>${person.navn} er ${person.alder} år gammel.</li>`;
+        });
+        personList.innerHTML = html;
+        }
+
+        // Funktion til at sortere listen efter alder
+        function sorterEfterAlder(myPersons) {
+        return myPersons.sort((a, b) => a.alder - b.alder);
+        }
